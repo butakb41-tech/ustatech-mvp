@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UstaTech B2B | OSTİM Ar-Ge Üretim ve Tedarik Platformu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        amber: {
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            400: '#FBBF24',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #F59E0B;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 4px;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .grid-bg {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- 1. ÜST MENÜ (NAVBAR) -->
+    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Marka Logosu -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-navy-900 font-bold text-xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-extrabold text-xl tracking-tight leading-none">Usta<span class="text-amber-500">Tech</span> <span class="text-xs font-semibold bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded ml-0.5 border border-slate-700">B2B</span></span>
+                        <span class="text-[11px] text-slate-400 font-medium tracking-wider uppercase mt-0.5">OSTİM Üretim Ağı</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü Linkleri -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#nasil-calisir" class="hover:text-amber-400 transition">Nasıl Çalışır?</a>
+                    <a href="#uyum-kontrolu" class="hover:text-amber-400 transition">Uyum Kontrolü</a>
+                    <a href="#fiyatlama" class="hover:text-amber-400 transition">Fiyatlama</a>
+                    <a href="#ortak-alim" class="hover:text-amber-400 transition">Ortak Alım</a>
+                </nav>
+
+                <!-- Aksiyon Butonları -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <button onclick="openModal('ustaModal')" class="px-4 py-2.5 text-sm font-semibold text-white border border-slate-700 rounded-xl hover:bg-slate-800 transition">
+                        Usta Ol
+                    </button>
+                    <a href="#talep-simulatoru" class="px-5 py-2.5 text-sm font-bold text-navy-900 bg-amber-500 rounded-xl hover:bg-amber-400 shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                        <span>Teklif Al</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobil Menü Butonu -->
+                <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-white p-2 rounded-lg">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Menü Paneli -->
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-800 border-t border-slate-700 px-4 py-4 space-y-3">
+            <a href="#nasil-calisir" class="block text-slate-200 hover:text-amber-400 py-2 font-medium">Nasıl Çalışır?</a>
+            <a href="#uyum-kontrolu" class="block text-slate-200 hover:text-amber-400 py-2 font-medium">Uyum Kontrolü</a>
+            <a href="#fiyatlama" class="block text-slate-200 hover:text-amber-400 py-2 font-medium">Fiyatlama</a>
+            <a href="#ortak-alim" class="block text-slate-200 hover:text-amber-400 py-2 font-medium">Ortak Alım</a>
+            <div class="pt-3 border-t border-slate-700 flex flex-col gap-2">
+                <button onclick="openModal('ustaModal')" class="w-full py-2.5 text-sm font-semibold text-white border border-slate-600 rounded-xl">Usta Ol</button>
+                <a href="#talep-simulatoru" class="w-full py-2.5 text-center text-sm font-bold text-navy-900 bg-amber-500 rounded-xl">Teklif Al</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO BÖLÜMÜ -->
+    <section class="relative bg-navy-900 text-white overflow-hidden grid-bg pt-16 pb-24 lg:pt-24 lg:pb-32">
+        <!-- Dekoratif Glow -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-amber-400 text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    OSTİM Odaklı Yapay Zeka + Dış Mühendis Kontrollü B2B Platform
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                    Karmaşık Ar-Ge Parçalarınızı <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-500">Tek Yerden, Güvenle</span> Üretin
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-10 max-w-3xl mx-auto">
+                    Yapay zeka destekli parça ayrıştırma, dış mühendis onaylı uyum listesi ve OSTİM'in uzman üreticileriyle <strong>48 saatte</strong> teklif alın.
+                </p>
+
+                <!-- CTA Butonları -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#talep-simulatoru" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-base shadow-xl shadow-amber-500/20 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Dosya Yükle & Teklif İste
+                    </a>
+                    <button onclick="openModal('ustaModal')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-semibold text-base transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-industry"></i>
+                        Üretici Olarak Katıl
+                    </button>
+                </div>
+
+                <!-- İstatistik Kartları -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
+                    <div class="bg-slate-800/60 backdrop-blur border border-slate-700/80 rounded-2xl p-6 text-center hover:border-amber-500/50 transition">
+                        <div class="text-3xl font-extrabold text-amber-400 mb-1">48 Saat</div>
+                        <div class="text-sm font-medium text-slate-300">Hızlı Teklif Süresi</div>
+                        <div class="text-xs text-slate-500 mt-1">WhatsApp & Telefon Takipli</div>
+                    </div>
+                    <div class="bg-slate-800/60 backdrop-blur border border-slate-700/80 rounded-2xl p-6 text-center hover:border-amber-500/50 transition">
+                        <div class="text-3xl font-extrabold text-amber-400 mb-1">3–5</div>
+                        <div class="text-sm font-medium text-slate-300">Uzman Üretici</div>
+                        <div class="text-xs text-slate-500 mt-1">Her Parça İçin Seçilmiş Atölye</div>
+                    </div>
+                    <div class="bg-slate-800/60 backdrop-blur border border-slate-700/80 rounded-2xl p-6 text-center hover:border-amber-500/50 transition">
+                        <div class="text-3xl font-extrabold text-amber-400 mb-1">%100</div>
+                        <div class="text-sm font-medium text-slate-300">Ölçüm Raporlu Teslimat</div>
+                        <div class="text-xs text-slate-500 mt-1">Uyum Listesi Güvencesiyle</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. NASIL ÇALIŞIR? (6 ADIMLI İNTERAKTİF SÜREÇ) -->
+    <section id="nasil-calisir" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Sipariş Süreci</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">6 Adımda Kontrollü Üretim</h2>
+                <p class="text-slate-600">Yeterli veri olmadan anında fiyat tahmin etmek yerine, her aşaması insan ve yapay zeka ile doğrulanan şeffaf bir teklif süreci yürütüyoruz.</p>
+            </div>
+
+            <!-- İnteraktif Adım Seçici -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Sol: 6 Adım Listesi -->
+                <div class="lg:col-span-5 space-y-3" id="stepsList">
+                    <!-- JS ile aktif sınıfı yönetilir -->
+                    <button onclick="selectStep(1)" class="step-btn w-full text-left p-4 rounded-xl border-2 border-amber-500 bg-amber-50/60 transition flex items-center gap-4" data-step="1">
+                        <span class="w-9 h-9 rounded-lg bg-amber-500 text-navy-900 font-extrabold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <div class="font-bold text-navy-900 text-sm sm:text-base">Dosya & Gizlilik Seçimi</div>
+                            <div class="text-xs text-slate-500">CAD/çizim, adet ve gizlilik düzeyi</div>
+                        </div>
+                    </button>
+                    <button onclick="selectStep(2)" class="step-btn w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex items-center gap-4" data-step="2">
+                        <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <div class="font-bold text-navy-900 text-sm sm:text-base">Akıllı Eksik Bilgi Kontrolü</div>
+                            <div class="text-xs text-slate-500">Malzeme, tolerans, yüzey, ölçüm raporu</div>
+                        </div>
+                    </button>
+                    <button onclick="selectStep(3)" class="step-btn w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex items-center gap-4" data-step="3">
+                        <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <div class="font-bold text-navy-900 text-sm sm:text-base">Yapay Zeka & Ekip Ayrıştırması</div>
+                            <div class="text-xs text-slate-500">3–5 uzman üreticiye özel iletim</div>
+                        </div>
+                    </button>
+                    <button onclick="selectStep(4)" class="step-btn w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex items-center gap-4" data-step="4">
+                        <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0">4</span>
+                        <div>
+                            <div class="font-bold text-navy-900 text-sm sm:text-base">48 Saatte Teklif</div>
+                            <div class="text-xs text-slate-500">WhatsApp/telefon entegreli takip</div>
+                        </div>
+                    </button>
+                    <button onclick="selectStep(5)" class="step-btn w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex items-center gap-4" data-step="5">
+                        <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0">5</span>
+                        <div>
+                            <div class="font-bold text-navy-900 text-sm sm:text-base">Güvenli Pazaryeri Ödemesi</div>
+                            <div class="text-xs text-slate-500">iyzico altyapısı ile payların ayrılması</div>
+                        </div>
+                    </button>
+                    <button onclick="selectStep(6)" class="step-btn w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex items-center gap-4" data-step="6">
+                        <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0">6</span>
+                        <div>
+                            <div class="font-bold text-navy-900 text-sm sm:text-base">Ölçüm Raporlu Teslimat & Arşiv</div>
+                            <div class="text-xs text-slate-500">Kalite kontrol ve sipariş geçmişi</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Sağ: Seçili Adım Detay Kartı -->
+                <div class="lg:col-span-7 bg-navy-900 text-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-slate-800 min-h-[340px] flex flex-col justify-between">
+                    <div id="stepDetailContent" class="fade-in">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold mb-6">
+                            ADIM 1 / 6
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 text-2xl mb-6">
+                            <i class="fa-solid fa-file-shield"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mb-4">Dosya & Gizlilik Seçimi</h3>
+                        <p class="text-slate-300 leading-relaxed text-base mb-6">
+                            Ar-Ge firması teknik çizimlerini (PDF/STEP/DXF), istenen adedi ve teslim tarihini sisteme girer. Çizim yapay zekaya gönderilmeden önce açık izin alınır; yüksek gizlilik isteyen projeleri <strong>yalnızca dış makine mühendisi</strong> görür.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-check text-amber-500 mr-1"></i> STEP / DXF / PDF</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-check text-amber-500 mr-1"></i> Açık Gizlilik Onayı</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between">
+                        <button onclick="prevStep()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-300 transition">
+                            <i class="fa-solid fa-arrow-left mr-2"></i>Önceki
+                        </button>
+                        <div class="flex gap-1.5" id="stepDots">
+                            <span class="w-6 h-2 rounded-full bg-amber-500"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                        </div>
+                        <button onclick="nextStep()" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-sm font-bold text-navy-900 transition">
+                            Sonraki<i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. İNTERAKTİF TALEP SİMÜLATÖRÜ -->
+    <section id="talep-simulatoru" class="py-20 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">İnteraktif Demo</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-3">Hızlı Talep Oluştur</h2>
+                <p class="text-slate-600">Sistemin yapay zeka ön kontrolünü ve eksik bilgi tespitini hemen deneyin.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    <!-- Form Alanı -->
+                    <div class="md:col-span-7 p-6 sm:p-10">
+                        <form id="simulatorForm" onsubmit="runSimulation(event)" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-bold text-navy-900 mb-1.5">Parça / Proje Adı</label>
+                                <input type="text" id="partName" required value="İHA Gimbal Taşıyıcı Gövde" placeholder="Örn: Sensör Muhafazası Rev.2"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm transition">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-navy-900 mb-1.5">Malzeme / İşlem</label>
+                                    <select id="partMaterial" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm bg-white transition">
+                                        <option value="Alüminyum 7075">Alüminyum 7075</option>
+                                        <option value="Çelik">Çelik (4140 / Paslanmaz)</option>
+                                        <option value="Kompozit">Kompozit (Karbon Fiber)</option>
+                                        <option value="Mercek/Optik">Mercek / Optik</option>
+                                        <option value="Kaplama">Kaplama (Eloksal / Sert Krom)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-navy-900 mb-1.5">Adet</label>
+                                    <input type="number" id="partQty" min="1" max="10000" required value="12"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-navy-900 mb-2">Gizlilik Düzeyi</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="privacy" value="Standart" checked class="peer sr-only">
+                                        <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/50 transition">
+                                            <div class="font-bold text-navy-900 text-sm flex items-center gap-2">
+                                                <i class="fa-solid fa-robot text-amber-500"></i> Standart
+                                            </div>
+                                            <div class="text-xs text-slate-500 mt-0.5">AI ön kontrol + onaylı üreticiler</div>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="privacy" value="Gizli" class="peer sr-only">
+                                        <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-navy-900 peer-checked:bg-slate-100 transition">
+                                            <div class="font-bold text-navy-900 text-sm flex items-center gap-2">
+                                                <i class="fa-solid fa-user-lock text-navy-900"></i> Gizli
+                                            </div>
+                                            <div class="text-xs text-slate-500 mt-0.5">Sadece dış mühendis görsün</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                                Eksik Bilgi Kontrolü Yap
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Sağ: AI Ön Kontrol Çıktı Paneli -->
+                    <div class="md:col-span-5 bg-navy-900 text-white p-6 sm:p-8 flex flex-col justify-center">
+                        <div id="simPlaceholder" class="text-center py-8">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 text-2xl mx-auto mb-4">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">AI Ön Kontrol Hazır</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Soldaki bilgileri doldurup butona tıklayın. Sistem eksik tolerans, yüzey veya ölçüm raporu gereksinimlerini simüle etsin.
+                            </p>
+                        </div>
+
+                        <div id="simResult" class="hidden fade-in space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400" id="simModeBadge">AI Ön Kontrol Raporu</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">Tamamlandı</span>
+                            </div>
+                            <div class="text-sm">
+                                <span class="text-slate-400">Proje:</span> <strong id="resPartName" class="text-white"></strong><br>
+                                <span class="text-slate-400">Malzeme / Adet:</span> <strong id="resMeta" class="text-white"></strong>
+                            </div>
+                            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 space-y-2.5 text-xs">
+                                <div class="font-bold text-slate-200 mb-1"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1.5"></i> Eksik Bilgi / Kontrol Uyarıları:</div>
+                                <div id="resChecks" class="space-y-2 text-slate-300"></div>
+                            </div>
+                            <div class="text-xs text-slate-400 bg-slate-800/40 rounded-lg p-3 border border-slate-700/60" id="resNextAction">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. UYUM LİSTESİ VE HİBRİT KONTROL -->
+    <section id="uyum-kontrolu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Risk Yönetimi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">Parçalar Birbirine Uymazsa Ne Olur?</h2>
+                <p class="text-slate-600">Çok üreticili işlerde her parça çizimine uygun olsa bile montaj tutmayabilir. Bu yüzden yalnızca eşleştirme yapmıyor, hibrit kontrol sunuyoruz.</p>
+            </div>
+
+            <!-- Karşılaştırmalı Kartlar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+                    <div class="text-xs font-bold uppercase text-slate-500 mb-2">Seçenek 1</div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2">Yalnız Eşleştirmek</h3>
+                    <p class="text-sm text-slate-600 mb-4">Sorumluluk tamamen Ar-Ge firmasında kalır. Platform için en az risk, ancak marka vaadini boşa çıkarır.</p>
+                    <span class="inline-block px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-semibold">Sorumlu: Ar-Ge Firması</span>
+                </div>
+
+                <div class="p-6 rounded-2xl border-2 border-amber-500 bg-amber-50/40 relative shadow-lg">
+                    <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-amber-500 text-navy-900 text-xs font-extrabold uppercase">Önerilen Model</span>
+                    <div class="text-xs font-bold uppercase text-amber-700 mb-2">Seçenek 2</div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2">Uyum Listesi Hazırlamak</h3>
+                    <p class="text-sm text-slate-700 mb-4">Birbirine değen yerler, ölçüler ve toleranslar listelenir. AI taslak çıkarır, dış mühendis kontrol eder, sorunların çoğu üretimden önce yakalanır.</p>
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-800 text-xs font-bold">Sorumlu: Üretici + Onaylı Liste</span>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+                    <div class="text-xs font-bold uppercase text-slate-500 mb-2">Seçenek 3</div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2">Montajı Tek Üreticiye Vermek</h3>
+                    <p class="text-sm text-slate-600 mb-4">Karmaşık ürünlerde en güvenli yoldur ancak ek koordinasyon ve işçilik nedeniyle maliyeti artırır.</p>
+                    <span class="inline-block px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-semibold">Sorumlu: Montaj Üreticisi</span>
+                </div>
+            </div>
+
+            <!-- Görev Dağılımı Tablosu -->
+            <div class="bg-navy-900 rounded-3xl overflow-hidden shadow-xl border border-slate-800">
+                <div class="px-6 py-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 class="text-white font-bold text-lg"><i class="fa-solid fa-layer-group text-amber-500 mr-2"></i>Hibrit Görev Dağılımı: Yapay Zeka + Dış Mühendis</h3>
+                    <span class="text-xs text-slate-400">Son kontrolü her zaman insan yapar</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800/80 text-slate-300 text-xs uppercase tracking-wider">
+                                <th class="px-6 py-4 font-semibold">İş / Süreç</th>
+                                <th class="px-6 py-4 font-semibold">Kim Yapar?</th>
+                                <th class="px-6 py-4 font-semibold">Neden?</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-sm">
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="px-6 py-4 font-medium text-white">Çizimden ölçü ve malzeme okumak</td>
+                                <td class="px-6 py-4"><span class="px-3 py-1 rounded-lg bg-blue-500/20 text-blue-300 font-semibold text-xs">Yapay Zeka</span></td>
+                                <td class="px-6 py-4 text-slate-400">Güncel modeller ölçü okumada 0,91–0,97 F1 skoruna ulaşıyor.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="px-6 py-4 font-medium text-white">3D modelde çakışma kontrolü</td>
+                                <td class="px-6 py-4"><span class="px-3 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-semibold text-xs">CAD Yazılımı</span></td>
+                                <td class="px-6 py-4 text-slate-400">Kesin geometri hesabıdır, tahmin gerektirmez.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="px-6 py-4 font-medium text-white">Tolerans ve montaj onayı</td>
+                                <td class="px-6 py-4"><span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-semibold text-xs">Dış Makine Mühendisi</span></td>
+                                <td class="px-6 py-4 text-slate-400">AI genel toleranslarda hata yapabilir; mühendis doğrulaması şarttır.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="px-6 py-4 font-medium text-white">Fonksiyon onayı</td>
+                                <td class="px-6 py-4"><span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold text-xs">Ar-Ge Firması</span></td>
+                                <td class="px-6 py-4 text-slate-400">Ürünün sahada ne yapması gerektiğini tasarım sahibi bilir.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. USTA İÇİN ŞEFFAF GELİR MODELİ (3 AŞAMA) -->
+    <section id="fiyatlama" class="py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Şeffaf Fiyatlama</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 mb-4">Usta Ne Zaman Öder?</h2>
+                <p class="text-slate-600">Her aşama, ancak bir öncekinde ustaya gerçekten iş geldiğinde açılır. Risksiz başlayın, kazandıkça büyüyün.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Aşama 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Aşama 1 • Baştan</div>
+                    <h3 class="text-2xl font-extrabold text-navy-900 mb-2">Ücretsiz</h3>
+                    <div class="text-4xl font-extrabold text-navy-900 my-4">0 TL</div>
+                    <p class="text-sm text-slate-600 mb-6 flex-grow">Profil oluşturma, teklif verme ve platform üzerinden tamamlanan ilk 10 iş tamamen ücretsizdir.</p>
+                    <ul class="space-y-3 text-sm text-slate-700 border-t border-slate-100 pt-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Ücretsiz üretici profili</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Sınırsız teklif verme</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> İlk 10 iş %0 komisyon</li>
+                    </ul>
+                </div>
+
+                <!-- Aşama 2 -->
+                <div class="bg-navy-900 text-white rounded-3xl p-8 border-2 border-amber-500 shadow-2xl relative flex flex-col transform md:-translate-y-2">
+                    <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-500 text-navy-900 text-xs font-extrabold uppercase whitespace-nowrap">Platform 10 İş Tamamlayınca</span>
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2 mt-2">Aşama 2</div>
+                    <h3 class="text-2xl font-extrabold mb-2">Kazanınca Öde</h3>
+                    <div class="text-4xl font-extrabold text-amber-400 my-4">%10 <span class="text-base font-normal text-slate-400">/ iş</span></div>
+                    <p class="text-sm text-slate-300 mb-6 flex-grow">İş olmadıysa ücret yok. Yalnızca parasını iyzico güvencesiyle teslim aldığınız işten %10 hizmet payı alınır.</p>
+                    <ul class="space-y-3 text-sm text-slate-200 border-t border-slate-700 pt-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Tahsilat garantili ödeme</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> WhatsApp'tan anında talep</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Teklif tutmazsa 0 TL ücret</li>
+                    </ul>
+                </div>
+
+                <!-- Aşama 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Aşama 3 • 6 Ayda 3+ İş</div>
+                    <h3 class="text-2xl font-extrabold text-navy-900 mb-2">İsteğe Bağlı Üyelik</h3>
+                    <div class="text-4xl font-extrabold text-navy-900 my-4">2.500 TL <span class="text-base font-normal text-slate-500">/ ay</span></div>
+                    <p class="text-sm text-slate-600 mb-6 flex-grow">Daha iyi sıralama veya "doğrulanmış" rozeti satmaz. Düzenli iş alan ustalar için operasyonel araçlar sunar.</p>
+                    <ul class="space-y-3 text-sm text-slate-700 border-t border-slate-100 pt-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Boş kapasite takvimi</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Çoklu uzmanlık profili</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Detaylı teklif arşivi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ORTAK ALIM AVANTAJI (İNTERAKTİF HESAPLAYICI) -->
+    <section id="ortak-alim" class="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Ortak Alım Modeli</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Malzemede Toplu İndirim Kazanın</h2>
+                <p class="text-slate-300">Aynı malzemeyi alan 5–10 ustanın talebini birleştirip OSTİM tedarikçilerinden toplu fiyat alıyoruz. İndirimin çoğu ustada kalır.</p>
+            </div>
+
+            <div class="bg-slate-800/80 backdrop-blur border border-slate-700 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="mb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+                        <label for="materialSlider" class="text-sm font-semibold text-slate-300">Aylık Malzeme Alım Tutarı (Liste Fiyatı)</label>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-amber-400" id="sliderValueDisplay">100.000 TL</div>
+                    </div>
+                    <input type="range" id="materialSlider" min="10000" max="500000" step="10000" value="100000" oninput="updateCalculator(this.value)">
+                    <div class="flex justify-between text-xs text-slate-500 mt-2 font-medium">
+                        <span>10.000 TL</span>
+                        <span>250.000 TL</span>
+                        <span>500.000 TL</span>
+                    </div>
+                </div>
+
+                <!-- Hesaplama Sonuç Kartları -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="bg-navy-900/90 border border-slate-700 rounded-2xl p-6 text-center">
+                        <div class="text-xs font-bold uppercase text-slate-400 mb-2">Toplu İndirim (%12)</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white" id="totalDiscountDisplay">12.000 TL</div>
+                        <div class="text-xs text-slate-500 mt-1">Tedarikçi İndirimi</div>
+                    </div>
+
+                    <div class="bg-emerald-500/10 border-2 border-emerald-500/50 rounded-2xl p-6 text-center">
+                        <div class="text-xs font-bold uppercase text-emerald-400 mb-2">Ustada Kalan (%9)</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400" id="masterDiscountDisplay">9.000 TL</div>
+                        <div class="text-xs text-emerald-200/70 mt-1">Doğrudan Net Tasarruf</div>
+                    </div>
+
+                    <div class="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-6 text-center">
+                        <div class="text-xs font-bold uppercase text-amber-400 mb-2">Platform Payı (%3)</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-amber-400" id="platformShareDisplay">3.000 TL</div>
+                        <div class="text-xs text-slate-400 mt-1">Tedarikçi Tarafından Ödenir</div>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-400 text-center mt-6">
+                    <i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>
+                    Not: Platform stok tutmaz ve malzeme satın almaz. Usta siparişini doğrudan tedarikçiye verir. Oranlar örnek varsayımlardır.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-navy-900 font-bold text-lg">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <span class="text-white font-extrabold text-xl">Usta<span class="text-amber-500">Tech</span> B2B</span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-slate-400 max-w-sm">
+                        OSTİM Organize Sanayi Bölgesi odaklı; Ar-Ge firmalarını uzman üreticilerle buluşturan yapay zeka destekli ve dış mühendis kontrollü B2B üretim ağı.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Platform</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#nasil-calisir" class="hover:text-amber-400 transition">Nasıl Çalışır?</a></li>
+                        <li><a href="#uyum-kontrolu" class="hover:text-amber-400 transition">Uyum Listesi</a></li>
+                        <li><a href="#fiyatlama" class="hover:text-amber-400 transition">Usta Gelir Modeli</a></li>
+                        <li><a href="#ortak-alim" class="hover:text-amber-400 transition">Ortak Alım Hesaplayıcı</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">İletişim</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amber-500"></i> OSTİM OSB, Yenimahalle / Ankara</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-amber-500"></i> iletisim@ustatechb2b.com</li>
+                        <li class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-amber-500"></i> +90 (312) 000 00 00</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Yasal Uyarı -->
+            <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 UstaTech B2B. Tüm hakları saklıdır.</p>
+                <p class="max-w-xl sm:text-right">
+                    <strong>Yasal Not:</strong> Çizim gizliliği izni alınmadan hiçbir teknik dosya üçüncü taraf yapay zeka servislerine iletilmez. Ortak alım süreçleri, ustaların bireysel alım miktarları gizli tutularak rekabet kurallarına uygun şekilde yürütülür.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- USTA OL MODAL -->
+    <div id="ustaModal" class="hidden fixed inset-0 z-[60] bg-navy-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative fade-in">
+            <button onclick="closeModal('ustaModal')" class="absolute top-5 right-5 text-slate-400 hover:text-navy-900 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-industry"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-navy-900 mb-2">Üretici Olarak Katıl</h3>
+            <p class="text-sm text-slate-600 mb-6">Profil, teklif ve ilk 10 iş tamamen ücretsiz. Talepler WhatsApp'ınıza gelsin.</p>
+            <form onsubmit="submitUstaForm(event)" class="space-y-4">
+                <input type="text" required placeholder="Atölye / Firma Adı" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-amber-500">
+                <input type="tel" required placeholder="WhatsApp Telefon Numarası" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-amber-500">
+                <select class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-amber-500">
+                    <option>CNC Torna / Freze</option>
+                    <option>Sac Metal & Lazer Kesim</option>
+                    <option>Kompozit & Kalıp</option>
+                    <option>Optik / Hassas İşleme</option>
+                    <option>Kaplama & Isıl İşlem</option>
+                </select>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-sm transition">
+                    Ücretsiz Başvuruyu Gönder
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST BİLDİRİM -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-[70] bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-amber-500/40 flex items-center gap-3 text-sm font-medium fade-in">
+        <i class="fa-solid fa-circle-check text-amber-400 text-lg"></i>
+        <span id="toastMsg">İşlem tamamlandı!</span>
+    </div>
+
+    <script>
+        // Mobil Menü Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 6 Adımlı Süreç Verisi
+        const stepsData = {
+            1: {
+                icon: 'fa-file-shield',
+                title: 'Dosya & Gizlilik Seçimi',
+                desc: 'Ar-Ge firması teknik çizimlerini (PDF/STEP/DXF), istenen adedi ve teslim tarihini sisteme girer. Çizim yapay zekaya gönderilmeden önce açık izin alınır; yüksek gizlilik isteyen projeleri <strong>yalnızca dış makine mühendisi</strong> görür.',
+                tags: ['STEP / DXF / PDF', 'Açık Gizlilik Onayı']
+            },
+            2: {
+                icon: 'fa-list-check',
+                title: 'Akıllı Eksik Bilgi Kontrolü',
+                desc: 'Sistem yüklenen dosyada malzeme kalitesi, yüzey pürüzlülüğü, kritik toleranslar ve ölçüm raporu gereksinimini tarar. Eksik kalan teknik detaylar üretime geçilmeden firmaya sorulur.',
+                tags: ['Malzeme & Tolerans', 'Ölçüm Raporu Kontrolü']
+            },
+            3: {
+                icon: 'fa-network-wired',
+                title: 'Yapay Zeka & Ekip Ayrıştırması',
+                desc: 'Yapay zeka talebi alt parçalara ayırıp uygun üretici taslağını çıkarır. Ekip son kontrolü yaptıktan sonra her parçayı OSTİM’deki en uygun <strong>3–5 uzman üreticiye</strong> yönlendirir.',
+                tags: ['AI Taslak Ayrıştırma', '3–5 Seçilmiş Atölye']
+            },
+            4: {
+                icon: 'fa-clock',
+                title: '48 Saatte Teklif',
+                desc: 'Talep ustanın zaten kullandığı WhatsApp veya telefonuna özet olarak gider. 24 saatte ses çıkmazsa hatırlatma araması yapılır, 48 saatte sıradaki üreticiye geçilir.',
+                tags: ['WhatsApp Entegreli', '24s / 48s Takip Kuralı']
+            },
+            5: {
+                icon: 'fa-shield-halved',
+                title: 'Güvenli Pazaryeri Ödemesi',
+                desc: 'Ar-Ge firması teklifi seçer ve üreticiyle doğrudan sözleşir. Ödeme iyzico’nun pazaryeri altyapısı üzerinden yapılır; ustanın payı ve platform ücreti otomatik olarak ayrılır.',
+                tags: ['iyzico Altyapısı', 'Tahsilat Güvencesi']
+            },
+            6: {
+                icon: 'fa-box-open',
+                title: 'Ölçüm Raporlu Teslimat & Arşiv',
+                desc: 'Parça kritik ölçüleri doğrulanmış ölçüm raporuyla teslim edilir. Tüm çizimler, yazışmalar ve fiyat geçmişi ilerideki tekrar siparişler için arşivde saklanır.',
+                tags: ['Kalite Raporu', 'Sipariş Arşivi']
+            }
+        };
+
+        let currentStep = 1;
+
+        function selectStep(stepNum) {
+            currentStep = stepNum;
+            const data = stepsData[stepNum];
+
+            // Sol buton stillerini güncelle
+            document.querySelectorAll('.step-btn').forEach(btn => {
+                const s = parseInt(btn.getAttribute('data-step'));
+                const badge = btn.querySelector('span');
+                if (s === stepNum) {
+                    btn.className = 'step-btn w-full text-left p-4 rounded-xl border-2 border-amber-500 bg-amber-50/60 transition flex items-center gap-4';
+                    badge.className = 'w-9 h-9 rounded-lg bg-amber-500 text-navy-900 font-extrabold flex items-center justify-center shrink-0';
+                } else {
+                    btn.className = 'step-btn w-full text-left p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex items-center gap-4';
+                    badge.className = 'w-9 h-9 rounded-lg bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0';
+                }
+            });
+
+            // Sağ detay panelini güncelle
+            const detail = document.getElementById('stepDetailContent');
+            detail.classList.remove('fade-in');
+            void detail.offsetWidth; // reflow trigger
+            detail.classList.add('fade-in');
+
+            detail.innerHTML = `
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold mb-6">
+                    ADIM ${stepNum} / 6
+                </div>
+                <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 text-2xl mb-6">
+                    <i class="fa-solid ${data.icon}"></i>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold mb-4">${data.title}</h3>
+                <p class="text-slate-300 leading-relaxed text-base mb-6">${data.desc}</p>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    ${data.tags.map(t => `<span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-check text-amber-500 mr-1"></i> ${t}</span>`).join('')}
+                </div>
+            `;
+
+            // Noktaları güncelle
+            const dots = document.getElementById('stepDots');
+            dots.innerHTML = [1, 2, 3, 4, 5, 6].map(i =>
+                i === stepNum
+                    ? '<span class="w-6 h-2 rounded-full bg-amber-500 transition-all"></span>'
+                    : '<span class="w-2 h-2 rounded-full bg-slate-700 transition-all"></span>'
+            ).join('');
+        }
+
+        function nextStep() {
+            selectStep(currentStep < 6 ? currentStep + 1 : 1);
+        }
+
+        function prevStep() {
+            selectStep(currentStep > 1 ? currentStep - 1 : 6);
+        }
+
+        // İnteraktif Talep Simülatörü
+        function runSimulation(e) {
+            e.preventDefault();
+            const name = document.getElementById('partName').value;
+            const material = document.getElementById('partMaterial').value;
+            const qty = document.getElementById('partQty').value;
+            const privacy = document.querySelector('input[name="privacy"]:checked').value;
+
+            document.getElementById('simPlaceholder').classList.add('hidden');
+            const resBox = document.getElementById('simResult');
+            resBox.classList.remove('hidden');
+
+            document.getElementById('resPartName').textContent = name;
+            document.getElementById('resMeta').textContent = `${material} • ${qty} Adet`;
+
+            const badge = document.getElementById('simModeBadge');
+            const nextAction = document.getElementById('resNextAction');
+
+            if (privacy === 'Gizli') {
+                badge.textContent = 'Gizli Mod: Mühendis Kontrolü';
+                nextAction.innerHTML = '<i class="fa-solid fa-lock text-amber-400 mr-1.5"></i> Dosya yapay zekaya gönderilmeyecek. Doğrudan gizlilik sözleşmeli dış makine mühendisimize yönlendirilecek.';
+            } else {
+                badge.textContent = 'AI Ön Kontrol Raporu';
+                nextAction.innerHTML = '<i class="fa-solid fa-paper-plane text-amber-400 mr-1.5"></i> Eksikler tamamlandığında OSTİM’deki 3–5 uzman üreticiye WhatsApp üzerinden iletilecek.';
+            }
+
+            const checks = [
+                `<div class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-amber-400 mt-1"></i> <span><strong>Yüzey İşlemi:</strong> ${material} için eloksal / yüzey pürüzlülüğü (Ra) değeri belirtilmemiş.</span></div>`,
+                `<div class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-amber-400 mt-1"></i> <span><strong>Tolerans Kontrolü:</strong> Kritik montaj delikleri için ISO 2768-m veya özel tolerans istenecek.</span></div>`,
+                `<div class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i> <span><strong>Ölçüm Raporu:</strong> ${qty} adetlik parti için kritik ölçü doğrulaması önerilir.</span></div>`
+            ];
+            document.getElementById('resChecks').innerHTML = checks.join('');
+        }
+
+        // Ortak Alım Hesaplayıcısı
+        function formatTL(num) {
+            return num.toLocaleString('tr-TR') + ' TL';
+        }
+
+        function updateCalculator(val) {
+            const amount = parseInt(val);
+            document.getElementById('sliderValueDisplay').textContent = formatTL(amount);
+            document.getElementById('totalDiscountDisplay').textContent = formatTL(Math.round(amount * 0.12));
+            document.getElementById('masterDiscountDisplay').textContent = formatTL(Math.round(amount * 0.09));
+            document.getElementById('platformShareDisplay').textContent = formatTL(Math.round(amount * 0.03));
+        }
+
+        // Modal ve Toast Fonksiyonları
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+        function submitUstaForm(e) {
+            e.preventDefault();
+            closeModal('ustaModal');
+            showToast('Üretici ön başvurunuz alındı! Ekibimiz WhatsApp üzerinden ulaşacak.');
+        }
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+    </script>
+</body>
+</html>
